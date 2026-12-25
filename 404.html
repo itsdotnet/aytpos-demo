@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="noindex">
+    <title>Aytpos demo</title>
+    <script>
+      // The same page at the new address: path, ?as= and #place stay. An estimate made in the old demo was only in that browser: its link leads to the sample estimate.
+      const toSample = (text) => text.replace(/(\/|%2F)c(\/|%2F)[\w-]{20,}/i, '$1c$2uy-egasi-namunasi--------------------------')
+      const { pathname, search, hash } = location
+      const target = 'https://demo.aytpos.uz' + toSample(pathname.replace(/^\/aytpos-demo(?=\/|$)/, '') || '/') + toSample(search) + hash
+      // The old demo kept a whole database in the browser.
+      indexedDB.databases?.().then((all) => { for (const { name } of all) if (name?.includes('aytpos')) indexedDB.deleteDatabase(name) }, () => {}).finally(() => location.replace(target))
+      setTimeout(() => location.replace(target), 1000)
+      addEventListener('DOMContentLoaded', () => { document.querySelector('a').href = target })
+    </script>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; place-content: center; gap: 16px; padding: 24px; background: #16211d; color: #ecf0ea; font: 400 1rem/1.5 'Segoe UI', Roboto, sans-serif }
+      h1, p { margin: 0; max-width: 400px }
+      h1 { font-size: 1.5625rem; line-height: 1.2; letter-spacing: -.02em }
+      p { color: #b4c0b9 }
+      a { display: grid; place-items: center; min-height: 48px; padding: 0 24px; border-radius: 8px; background: #ffc21a; color: #16211d; font-weight: 600; text-decoration: none }
+      a:hover { background: #ffb300 }
+      a:active { transform: translateY(1px) }
+      a:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 2px }
+    </style>
+  </head>
+  <body>
+    <h1>Demo yangi manzilda</h1>
+    <p>Hozir o‘sha yerga o‘tasiz. <span lang="ru">Демо переехало, сейчас откроется новый адрес.</span></p>
+    <a href="https://demo.aytpos.uz">demo.aytpos.uz</a>
+  </body>
+</html>
